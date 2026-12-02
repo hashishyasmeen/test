@@ -1,18 +1,37 @@
 import gradio as gr
 import os
 
-def greet(name):
-    return "Hello " + name + "! Welcome to Gradio."
+def analyze_text(text):
+    words = text.split()
+    word_count = len(words)
+    character_count = len(text)
+    sentence_count = text.count(".") + text.count("!") + text.count("?")
+
+    result = f"""
+Word Count: {word_count}
+Character Count: {character_count}
+Sentence Count: {sentence_count}
+"""
+
+    return result
 
 demo = gr.Interface(
-    fn=greet,
-    inputs="text",
-    outputs="text",
-    title="Simple Greeting App",
-    description="Enter your name and get a greeting message.",
-    examples=[["John"], ["Jane"], ["Jordan"]]
+    fn=analyze_text,
+    inputs=gr.Textbox(
+        lines=5,
+        label="Enter Text",
+        placeholder="Type or paste your text here..."
+    ),
+    outputs=gr.Textbox(
+        label="Text Analysis Result"
+    ),
+    title="Simple Text Analyzer",
+    description="Enter any text and this app will count words, characters, and sentences.",
+    examples=[
+        ["Python is easy to learn. Gradio makes Python apps simple."],
+        ["Welcome to CISC121! Today we are learning Gradio."]
+    ]
 )
-
 #demo.launch()
 demo.launch(
     server_name="0.0.0.0",
